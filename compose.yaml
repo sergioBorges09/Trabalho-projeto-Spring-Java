@@ -1,0 +1,25 @@
+services:
+  service-b:
+    build: ./service-b
+    container_name: service-b
+    ports:
+      - "8081:8081"
+    networks:
+      - univas-net
+
+  service-a:
+    # Ajustado para o caminho real onde está o seu pom.xml e Dockerfile
+    build: ./service-a/service-a
+    container_name: service-a
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVICE_B_URL=http://service-b:8081
+    depends_on:
+      - service-b
+    networks:
+      - univas-net
+
+networks:
+  univas-net:
+    driver: bridge
